@@ -6,9 +6,9 @@ return {
   opts = { focus = true },
   keys = {
     {
-      '<C-S-D>',
+      '<leader>d',
       '<cmd> Trouble diagnostics toggle <cr>',
-      desc = '[T]rouble Diagnostics',
+      desc = 'Trouble Diagnostics',
     },
   },
 }

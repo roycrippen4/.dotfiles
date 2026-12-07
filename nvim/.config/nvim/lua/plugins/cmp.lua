@@ -1,3 +1,5 @@
+---@module "blink.lib"
+
 ---Gets the lsp's name
 ---@param ctx blink.cmp.DrawItemContext
 ---@return string
@@ -21,18 +23,21 @@ end
 ---@type LazyPluginSpec
 return {
   'saghen/blink.cmp',
-  build = 'cargo build --release',
+  build = function()
+    require('blink.cmp').build():pwait()
+  end,
   dependencies = {
     {
       'L3MON4D3/LuaSnip',
-      version = 'v2.*',
-      build = 'make install_jsregexp',
+      -- version = 'v2.*',
+      -- build = 'make install_jsregexp',
       -- dependencies = { 'rafamadriz/friendly-snippets' },
       config = function()
         require('luasnip').filetype_extend('ts', { 'js' })
         require('luasnip.loaders.from_vscode').lazy_load({ paths = { vim.fn.stdpath('config') .. '/snippets' } })
       end,
     },
+    'saghen/blink.lib',
   },
 
   ---@type blink.cmp.Config

@@ -4,7 +4,7 @@
 ---@type LazyPluginSpec
 return {
   'mrcjkb/rustaceanvim', -- https://github.com/mrcjkb/rustaceanvim
-  version = '^6',
+  version = '^9',
   ft = 'rust',
   dependencies = {
     {

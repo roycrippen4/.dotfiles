@@ -28,6 +28,7 @@ return {
     local builtin = require('statuscol.builtin')
     opts.segments = {
       { text = { builtin.foldfunc }, click = 'v:lua.ScFa' },
+      { text = { ' ' } },
       { sign = { namespace = { 'diagnostic' }, maxwidth = 1, auto = false } },
       { sign = { name = { 'Dap' }, maxwidth = 1, auto = true } },
       { sign = { name = { 'todo' }, maxwidth = 1, auto = true } },

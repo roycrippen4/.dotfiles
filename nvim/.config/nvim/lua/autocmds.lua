@@ -38,7 +38,7 @@ autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = augroup('highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -65,7 +65,7 @@ autocmd('FileType', {
   callback = function()
     vim.api.nvim_set_option_value('bufhidden', 'unload', { scope = 'local' })
     vim.cmd('wincmd L')
-    vim.api.nvim_win_set_width(0, 110)
+    vim.api.nvim_win_resize(0, 110, -1, {})
     vim.cmd('set winhighlight=Normal:HelpNormal')
   end,
 })
@@ -109,11 +109,15 @@ autocmd('BufWritePre', {
   pattern = '*',
   callback = function()
     local diagnostics = vim.diagnostic.get(0, { severity = vim.diagnostic.severity.ERROR })
-    vim.iter(diagnostics):each(function(diag)
-      if diag.message == 'Miss symbol `,` or `;` .' or diag.message == 'Missed symbol `,`.' then
-        vim.api.nvim_buf_set_text(0, diag.lnum, diag.col, diag.lnum, diag.col, { ',' })
+
+    vim.iter(diagnostics):each(
+      ---@param diag vim.Diagnostic
+      function(diag)
+        if diag.message == 'Miss symbol `,` or `;` .' or diag.message == 'Missed symbol `,`.' then
+          vim.api.nvim_buf_set_text(0, diag.lnum, diag.col, diag.lnum, diag.col, { ',' })
+        end
       end
-    end)
+    )
   end,
 })
 

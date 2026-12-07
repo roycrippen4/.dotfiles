@@ -67,8 +67,8 @@ return {
   },
   ---@type Gitsigns.Config
   opts = {
-    current_line_blame = true,
-    current_line_blame_opts = { virt_text_priority = 5000 },
+    -- current_line_blame = true,
+    -- current_line_blame_opts = { virt_text_priority = 5000 },
     signs = {
       add = { text = '│' },
       change = { text = '│' },
